@@ -1,5 +1,3 @@
-import os
-import gdown
 import joblib
 import streamlit as st
 import pandas as pd
@@ -12,15 +10,12 @@ st.set_page_config(
     layout="wide"
 )
 
-# Load Dataset & Saved Artifacts
+# Load Dataset directly via pandas (no gdown needed)
 @st.cache_data
 def load_data():
     file_id = '1RBexXQos4DSrZ8xCcZ6O3xBcL4-npIxx'
-    url = f'https://drive.google.com/uc?id={file_id}'
-    output = 'heart_disease.csv'
-    if not os.path.exists(output):
-        gdown.download(url, output, quiet=True)
-    return pd.read_csv(output).dropna()
+    url = f'https://drive.google.com/uc?export=download&id={file_id}'
+    return pd.read_csv(url).dropna()
 
 @st.cache_resource
 def load_artifacts():
